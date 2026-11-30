@@ -1,38 +1,35 @@
 <!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Mes projets · Administration KWAA</title>
-    <link rel="icon" href="assets/logo/KWAA_icone.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/admin.css">
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mes projets · Administration KWAA</title>
+<link rel="icon" href="assets/logo/KWAA_icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css">
 </head>
-
 <body data-page="list" hidden>
-    <header class="adm-top">
-        <div class="wrap adm-bar">
-            <a class="brand" href="index.html"><svg class="logo-icon" viewBox="0 0 3140 3376" aria-hidden="true">
-                    <use href="assets/logo/sprite.svg#kwaa-icon" />
-                </svg><span>KWA WOTE<small>ADMINISTRATION</small></span></a>
-            <div class="adm-user"><span id="who"></span> <button id="out" class="btn">Déconnexion</button></div>
-        </div>
-    </header>
-    <main class="wrap adm">
-        <div class="adm-title">
-            <h1 id="lt">Projets</h1>
-            <a class="btn solid adm-add" href="admin-nouveau.html"><span aria-hidden="true">+</span> Nouveau projet</a>
-        </div>
-        <p id="msg" role="status"></p>
-        <ul id="list" class="adm-list"></ul>
-        <p id="empty" hidden>Aucun projet pour l'instant. Cliquez sur « + Nouveau projet » pour commencer.</p>
-    </main>
-    <a class="adm-fab" href="admin-nouveau.html" aria-label="Nouveau projet">+</a>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-    <script src="js/config.js"></script>
-    <script src="js/admin.js"></script>
-</body>
-
-</html>
+<header class="adm-top"><div class="wrap adm-bar">
+  <a class="brand" href="index.html"><img class="logo-icon" src="assets/logo/KWAA_icone.svg" alt=""><span>KWA WOTE<small>ADMINISTRATION</small></span></a>
+  <nav class="adm-nav" aria-label="Espace de travail">
+    <span id="who" class="adm-who"></span>
+    <a href="admin-projets.html" aria-current="page">Mes projets</a>
+    <a href="admin-demandes.html">Demandes</a>
+    <a href="admin-profil.html">Mon profil</a>
+    <a href="index.html">Voir le site</a>
+    <button id="out" class="btn">Déconnexion</button>
+  </nav>
+</div></header>
+<main class="wrap adm">
+  <div class="adm-title">
+    <h1 id="lt">Projets</h1>
+    <a class="btn solid adm-add" href="admin-nouveau.html"><span aria-hidden="true">+</span> Nouveau projet</a>
+  </div>
+  <p id="notice" class="adm-notice" hidden>Votre profil n'est pas complet : <a href="admin-profil.html">ajoutez votre nom et votre photo</a> pour signer vos projets.</p>
+  <p id="msg" role="status"></p>
+  <ul id="list" class="adm-list"></ul>
+  <p id="empty" hidden>Aucun projet pour l'instant. Cliquez sur « + Nouveau projet » pour commencer.</p>
+</main>
+<a class="adm-fab" href="admin-nouveau.html" aria-label="Nouveau projet">+</a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script><script src="js/admin.js"></script>
+</body></html>
