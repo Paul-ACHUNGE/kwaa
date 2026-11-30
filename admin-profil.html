@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mon profil · Administration KWAA</title>
+<link rel="icon" href="assets/logo/KWAA_icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="profil" hidden>
+<header class="adm-top"><div class="wrap adm-bar">
+  <a class="brand" href="index.html"><img class="logo-icon" src="assets/logo/KWAA_icone.svg" alt=""><span>KWA WOTE<small>ADMINISTRATION</small></span></a>
+  <nav class="adm-nav" aria-label="Espace de travail">
+    <span id="who" class="adm-who"></span>
+    <a href="admin-projets.html">Mes projets</a>
+    <a href="admin-demandes.html">Demandes</a>
+    <a href="admin-profil.html" aria-current="page">Mon profil</a>
+    <a href="index.html">Voir le site</a>
+    <button id="out" class="btn">Déconnexion</button>
+  </nav>
+</div></header>
+<main class="wrap adm adm-narrow">
+  <h1>Mon profil</h1>
+  <p>Ces informations s'affichent sur le site, avec chacun de vos projets. Votre courriel n'est jamais publié.</p>
+  <form id="prof" class="form">
+    <div class="adm-photo"><span id="prev" class="avatar big"></span>
+      <label>Photo de profil<input type="file" name="img" accept="image/*"></label></div>
+    <label class="adm-check"><input type="checkbox" name="show_photo" checked> Afficher ma photo sur le site</label>
+    <label>Nom complet<input name="display_name" required maxlength="80" autocomplete="name"></label>
+    <label>Spécialité<input name="specialty" maxlength="80" placeholder="ex. Architecture résidentielle"></label>
+    <label>Ville<input name="city" maxlength="60" placeholder="ex. Butembo"></label>
+    <label>Présentation<textarea name="bio" rows="5" maxlength="600" placeholder="Votre parcours en quelques lignes"></textarea></label>
+    <p id="msg" role="status"></p>
+    <button class="btn solid" id="send">Enregistrer mon profil</button>
+  </form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script><script src="js/admin.js"></script>
+</body></html>
