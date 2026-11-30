@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demandes · Administration KWAA</title>
+<link rel="icon" href="assets/logo/KWAA_icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="demandes" hidden>
+<header class="adm-top"><div class="wrap adm-bar">
+  <a class="brand" href="index.html"><img class="logo-icon" src="assets/logo/KWAA_icone.svg" alt=""><span>KWA WOTE<small>ADMINISTRATION</small></span></a>
+  <nav class="adm-nav" aria-label="Espace de travail">
+    <span id="who" class="adm-who"></span>
+    <a href="admin-projets.html">Mes projets</a>
+    <a href="admin-demandes.html" aria-current="page">Demandes</a>
+    <a href="admin-profil.html">Mon profil</a>
+    <a href="index.html">Voir le site</a>
+    <button id="out" class="btn">Déconnexion</button>
+  </nav>
+</div></header>
+<main class="wrap adm">
+  <div class="adm-title"><h1>Demandes de projet</h1></div>
+  <p id="msg" role="status"></p>
+  <ul id="list" class="adm-list"></ul>
+  <p id="empty" hidden>Aucune demande pour le moment.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script><script src="js/admin.js"></script>
+</body></html>
