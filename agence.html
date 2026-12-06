@@ -18,8 +18,6 @@
 
 <body>
 
-    <div class="draft-bar">Version de travail · site non publié</div>
-
     <header class="top">
         <div class="wrap">
             <a class="brand" href="index.html" aria-label="KWA WOTE Architecture et Associés, accueil">
@@ -73,8 +71,8 @@
                             <li>Proposer des solutions justifiées et chiffrées</li>
                             <li>Tenir le budget et les délais annoncés</li>
                         </ul>
-                        <p style="margin-top:16px">Zone d'intervention : <span class="todo">[préciser les zones
-                                couvertes hors Goma, Butembo et Beni]</span></p>
+                        <p style="margin-top:16px">Zone d'intervention : Goma, Rumangabo, Rutshuru, Butembo, Beni et
+                            Kasindi</p>
                     </div>
                 </div>
             </div>
@@ -86,37 +84,8 @@
                     <p>Les deux cofondateurs sont architectes. Ils s'entourent d'ingénieurs et de techniciens selon les
                         besoins de chaque projet.</p>
                 </div>
-                <div class="founders">
-                    <article class="founder">
-                        <div class="photo" role="img" aria-label="Photo à ajouter"><svg viewBox="0 0 3140 3376"
-                                aria-hidden="true">
-                                <use href="assets/logo/sprite.svg#kwaa-icon" />
-                            </svg></div>
-                        <p class="role">Cofondateur · Architecte</p>
-                        <h3>Jeanpaul SAFARY LaFoudre</h3>
-                        <p>Architecte, en charge de la conception et de la direction de projet.</p>
-                        <ul class="bio-list">
-                            <li>Diplôme : <span class="todo">[intitulé, établissement, année]</span></li>
-                            <li>Inscription à l'Ordre : <span class="todo">[numéro ONA]</span></li>
-                            <li>Expérience : <span class="todo">[projets et années]</span></li>
-                            <li>Compétences : <span class="todo">[logiciels, méthodes]</span></li>
-                        </ul>
-                    </article>
-                    <article class="founder">
-                        <div class="photo" role="img" aria-label="Photo à ajouter"><svg viewBox="0 0 3140 3376"
-                                aria-hidden="true">
-                                <use href="assets/logo/sprite.svg#kwaa-icon" />
-                            </svg></div>
-                        <p class="role">Cofondateur · Architecte</p>
-                        <h3>Edgar MUGISHA</h3>
-                        <p>Architecte, en charge du développement et de la relation avec les clients.</p>
-                        <ul class="bio-list">
-                            <li>Diplôme : <span class="todo">[intitulé, établissement, année]</span></li>
-                            <li>Inscription à l'Ordre : <span class="todo">[numéro ONA]</span></li>
-                            <li>Expérience : <span class="todo">[projets et années]</span></li>
-                            <li>Compétences : <span class="todo">[logiciels, méthodes]</span></li>
-                        </ul>
-                    </article>
+                <div class="founders" id="fondateurs">
+                    <p>Les profils des architectes s'affichent ici dès qu'ils sont renseignés dans l'espace admin.</p>
                 </div>
             </div>
         </section>
@@ -128,22 +97,39 @@
                 </div>
                 <div class="team4">
                     <div class="card">
-                        <div class="ph"></div>
+
+                        <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 20V4l16 16z" />
+                                <path d="M8 15v-3M11 18v-3" />
+                            </svg></div>
                         <h3>Architectes</h3>
                         <p>Conception et direction de projet</p>
                     </div>
                     <div class="card">
-                        <div class="ph"></div>
+
+                        <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3.2" />
+                                <path
+                                    d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" />
+                            </svg></div>
                         <h3>Ingénieurs</h3>
                         <p>Structure, fluides et études techniques</p>
                     </div>
                     <div class="card">
-                        <div class="ph"></div>
+
+                        <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 15a8 8 0 0 1 16 0" />
+                                <path d="M3 15h18v3.5H3z" />
+                                <path d="M12 7v5" />
+                            </svg></div>
                         <h3>Techniciens</h3>
                         <p>Relevés, suivi et contrôle de chantier</p>
                     </div>
                     <div class="card">
-                        <div class="ph"></div>
+                        <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+                                <path d="M4 7.5l8 4.5 8-4.5M12 12v9" />
+                            </svg></div>
                         <h3>Dessinateurs 3D</h3>
                         <p>Plans, rendus et modélisation</p>
                     </div>
@@ -313,7 +299,10 @@
         <a href="contact.html">Devis</a>
     </div>
 
+    <script src="js/config.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/projects.js" defer></script>
 </body>
+
 
 </html>
