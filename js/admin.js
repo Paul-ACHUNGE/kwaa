@@ -28,6 +28,7 @@
       if (page === 'new') create(u, admin, me);
       if (page === 'profil') profil(u, me);
       if (page === 'demandes') demandes(admin);
+      if (page === 'temoignages') temoignages(admin);
     });
   }).catch(function () { document.body.hidden = false; say('Connexion impossible. Vérifiez votre réseau.', true); });
 
@@ -83,6 +84,51 @@
         ul.textContent = ''; say('');
         $('empty').hidden = r.data.length > 0;
         r.data.forEach(function (d) { ul.appendChild(row(d)); });
+      });
+    }
+    load();
+  }
+  // Modération des témoignages (admins seulement) : on valide ou refuse, jamais on ne modifie le texte
+  function temoignages(admin) {
+    var ul = $('list');
+    if (!admin) { ul.textContent = ''; return say('Cette page est réservée aux administrateurs.', true); }
+    var LAB = { pending: 'En attente', approved: 'Publié', rejected: 'Refusé' };
+    function set(t, s) {
+      db.from('testimonials').update({ state: s }).eq('id', t.id).then(function (r) {
+        if (r.error) return say('Erreur : ' + r.error.message, true); load();
+      });
+    }
+    function row(t) {
+      var li = document.createElement('li'); li.className = 'adm-req';
+      var b = document.createElement('div'); b.className = 'adm-info';
+      var h = document.createElement('strong'); h.textContent = t.author_name + ' ';
+      var st = document.createElement('span'); st.className = 'badge ' + (t.state === 'approved' ? 'published' : t.state === 'rejected' ? 'rejected' : 'pending');
+      st.textContent = LAB[t.state]; h.appendChild(st); b.appendChild(h);
+      var m = document.createElement('p'); m.className = 'adm-meta';
+      m.textContent = 'Projet : ' + (t.projects ? t.projects.title : '(supprimé)') + ' · ' + new Date(t.created_at).toLocaleString('fr-FR') + ' · Contact (privé) : ' + t.contact;
+      b.appendChild(m);
+      var q = document.createElement('p'); q.textContent = '« ' + t.message + ' »'; b.appendChild(q);
+      li.appendChild(b);
+      var act = document.createElement('div'); act.className = 'adm-actions';
+      if (t.state !== 'approved') act.appendChild(btn('Approuver', function () { set(t, 'approved'); }, 'solid'));
+      if (t.state === 'approved') act.appendChild(btn('Retirer', function () { set(t, 'pending'); }));
+      if (t.state === 'pending') act.appendChild(btn('Refuser', function () { set(t, 'rejected'); }));
+      act.appendChild(btn('Supprimer', function () {
+        if (!confirm('Supprimer ce témoignage ?')) return;
+        db.from('testimonials').delete().eq('id', t.id).then(function (r) {
+          if (r.error) return say('Erreur : ' + r.error.message, true); load();
+        });
+      }));
+      li.appendChild(act); return li;
+    }
+    function load() {
+      db.from('testimonials').select('*, projects(title)').order('created_at', { ascending: false }).then(function (r) {
+        if (r.error) return say('Erreur : ' + r.error.message + ' (avez-vous exécuté le SQL des témoignages ?)', true);
+        ul.textContent = ''; say('');
+        $('empty').hidden = r.data.length > 0;
+        var order = { pending: 0, approved: 1, rejected: 2 };
+        r.data.sort(function (a, b) { return order[a.state] - order[b.state]; });
+        r.data.forEach(function (t) { ul.appendChild(row(t)); });
       });
     }
     load();
